@@ -8,110 +8,145 @@
 <meta name="description" content="Jual beli BOT4X pakai USDT BEP20 dan TRC20.">
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100svh;font-family:Arial,sans-serif;color:#071a3a;text-align:center;padding:14px;background:radial-gradient(circle at 50% 8%,rgba(56,189,248,.22),transparent 42%),linear-gradient(180deg,#0d2138,#143354 48%,#08182b)}
-.wrap{width:100%;max-width:430px;margin:auto;display:flex;flex-direction:column;gap:14px;padding-bottom:20px}
-.card{background:rgba(168,198,232,.96);border:1px solid #6f9ccb;border-radius:24px;box-shadow:0 18px 40px rgba(0,0,0,.4);padding:16px}
-.btn{border:none;cursor:pointer;font-weight:bold;color:#fff;background:linear-gradient(180deg,#38bdf8,#2563eb);box-shadow:0 6px 0 #1e40af,0 14px 24px rgba(0,0,0,.35),inset 0 1px 0 #fff}
+body{margin:0;min-height:100svh;font-family:Arial,sans-serif;color:#071a3a;text-align:center;padding:12px;background:radial-gradient(circle at 50% 8%,rgba(56,189,248,.22),transparent 42%),linear-gradient(180deg,#0d2138,#143354 48%,#08182b)}
+.wrap{width:100%;max-width:430px;margin:auto;display:flex;flex-direction:column;gap:14px;padding:18px 0}
+.card{background:rgba(168,198,232,.96);border:1px solid #6f9ccb;border-radius:24px;box-shadow:0 18px 40px rgba(0,0,0,.4);padding:16px 12px}
+.btn{border:none;cursor:pointer;font-weight:bold;color:#fff;background:linear-gradient(180deg,#38bdf8,#2563eb);box-shadow:0 6px 0 #1e40af,0 14px 24px rgba(0,0,0,.35),inset 0 1px 0 #fff;width:100%;padding:14px;border-radius:999px;font-size:15px}
 .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #1e40af}
-.btnDark{border:1px solid #ca8a04;cursor:pointer;font-weight:bold;color:#172554;text-decoration:none;background:linear-gradient(180deg,#fff3b0,#facc15 55%,#eab308);box-shadow:0 6px 0 #a16207,0 12px 20px rgba(0,0,0,.35),inset 0 1px 0 #fff}
+.btnDark{display:block;border:1px solid #ca8a04;cursor:pointer;font-weight:bold;color:#172554;text-decoration:none;background:linear-gradient(180deg,#fff3b0,#facc15 55%,#eab308);box-shadow:0 6px 0 #a16207,0 12px 20px rgba(0,0,0,.35),inset 0 1px 0 #fff;padding:15px;border-radius:999px;font-size:15px}
 .btnDark:active{transform:translateY(4px);box-shadow:0 2px 0 #a16207}
-.logoWrap{width:150px;height:150px;border-radius:50%;padding:8px;margin:8px auto 0;background:conic-gradient(from 210deg,#1e40af,#7dd3fc,#facc15,#2563eb,#1e40af);box-shadow:0 26px 50px rgba(0,0,0,.45),0 0 60px rgba(56,189,248,.4)}
+.logoWrap{width:170px;height:170px;border-radius:50%;padding:9px;margin:auto;background:conic-gradient(from 210deg,#1e40af,#7dd3fc,#facc15,#2563eb,#1e40af);box-shadow:0 26px 50px rgba(0,0,0,.45),0 0 70px rgba(56,189,248,.4);animation:floaty 6s ease-in-out infinite}
 .logoWrap img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
-h1{font-size:48px;letter-spacing:3px;margin:6px 0 0;font-weight:900;background:linear-gradient(180deg,#bae6fd,#38bdf8 45%,#facc15);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 0 rgba(0,0,0,.45))}
-.sub{font-size:13px;color:#facc15;margin:2px 0 0;font-weight:bold;letter-spacing:1px}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-6px) rotate(1deg)}}
+h1{font-size:52px;letter-spacing:3px;margin:0;font-weight:900;background:linear-gradient(180deg,#bae6fd,#38bdf8 45%,#facc15);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 0 rgba(0,0,0,.45))}
+.sub{font-size:14px;color:#facc15;margin:4px 0 0;font-weight:bold;letter-spacing:1px}
 .price{font-size:18px;font-weight:900}.price span{color:#1d4ed8}
 .small{font-size:13px;color:#1e3a5f;line-height:1.6}
 #polLive{color:#0f2a4a;font-weight:bold}
 #stock{display:block;font-size:17px;color:#1d4ed8}
-#tradeStats{margin-top:6px;font-size:14px;font-weight:bold;color:#0f2a4a;line-height:1.6}
+#tradeStats{margin-top:8px;font-size:14px;font-weight:bold;color:#0f2a4a;line-height:1.6}
 .tab{display:flex;gap:10px;margin-bottom:13px}
-.tab button{flex:1;padding:14px;border-radius:999px;font-size:16px}
-.tab button.aktif{color:#fff;background:linear-gradient(180deg,#38bdf8,#2563eb);border-color:#1d4ed8;box-shadow:0 6px 0 #1e40af,inset 0 1px 0 #fff}
-input{width:100%;padding:15px;font-size:19px;border-radius:16px;border:1px solid #6f9ccb;color:#071a3a;text-align:center;background:#c7daf2;box-shadow:inset 0 3px 8px rgba(37,99,235,.2);outline:none;margin-bottom:10px}
-input.addrInput{font-size:12px;padding:13px 8px}
-#estimate{margin:6px 0 12px;font-size:16px;color:#1e3a5f;line-height:1.6}
+.tab button{flex:1;padding:13px;border-radius:999px;font-size:15px;min-height:48px;border:1px solid #ca8a04;cursor:pointer;font-weight:bold;color:#172554;background:linear-gradient(180deg,#fff3b0,#facc15);box-shadow:0 6px 0 #a16207}
+.tab button.aktif{color:#fff;background:linear-gradient(180deg,#38bdf8,#2563eb);border-color:#1d4ed8;box-shadow:0 6px 0 #1e40af}
+input{width:100%;padding:15px;font-size:20px;border-radius:16px;border:1px solid #6f9ccb;color:#071a3a;text-align:center;background:#c7daf2;outline:none}
+#estimate{margin:13px 0;font-size:16px;color:#0f2a4a;line-height:1.6}
 #estimate b{color:#1d4ed8;font-size:19px}
-h3{margin:0 0 10px;color:#172554}
-.addr{font-size:11px;word-break:break-all;background:#c7daf2;padding:9px;border-radius:10px;margin:7px 0;border:1px dashed #2563eb;color:#1d4ed8}
-.copyBtn{width:100%;padding:12px;border-radius:999px;font-size:14px}
-.rewardBox{border:1px solid #6f9ccb;border-radius:18px;padding:14px;margin:11px 0;background:#c7daf2}
-.tgBtn{display:block;text-align:center;padding:15px;border-radius:999px;font-size:16px}
-.strip{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.strip div{border:1px solid #ca8a04;border-radius:999px;padding:8px 13px;font-weight:bold;font-size:13px;color:#172554;background:linear-gradient(180deg,#fff3b0,#facc15);box-shadow:0 5px 0 #a16207}
+.addr{font-size:12px;word-break:break-all;background:#c7daf2;padding:10px;border-radius:10px;margin:8px 0;border:1px dashed #2563eb;color:#1d4ed8;font-weight:bold}
+h3{margin:0 0 6px;color:#172554}
+.warn{color:#7f1d1d;font-weight:bold}
+.qrFrame{width:min(260px,80vw);aspect-ratio:1;margin:10px auto;padding:10px;background:#fff;border-radius:20px;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.qrFrame img{width:100%;height:100%;display:block;object-fit:cover;border-radius:12px}
+.qrBep{border:3px solid #f0b90b}.qrBep img{object-position:50% 58%}
+.qrTrc{border:3px solid #ff0013}.qrTrc img{object-position:50% 45%}
 button,a{touch-action:manipulation}
-@media(min-width:768px){.wrap{max-width:560px}.logoWrap{width:210px;height:210px}h1{font-size:64px}}
+@media(min-width:768px){.wrap{max-width:560px}.logoWrap{width:240px;height:240px}h1{font-size:68px}}
 </style></head><body>
 <div class="wrap">
-<div><div class="logoWrap"><img src="logo.png" alt="BOT4X"></div>
-<h1>BOT4X</h1><p class="sub">JUAL BELI PAKAI USDT</p></div>
 
-<div class="strip"><div>No Mint</div><div>No Burn</div><div>No Tax</div><div>Polygon</div><div>USDT BEP20</div><div>USDT TRC20</div></div>
+<div><div class="logoWrap"><img src="logo.png" alt="BOT4X"></div>
+<h1>BOT4X</h1>
+<p class="sub">JUAL BELI PAKAI USDT</p></div>
 
 <div class="card price">HARGA 1 POL : <span>10,000 BOT4X</span>
 <div class="small" id="polLive">POL live: loading...</div>
+<div class="small" id="usdtRate">1 USDT ≈ loading BOT4X</div>
 <div class="small">BOT4X di Wallet Kontrak Jual: <b id="stock">Loading...</b></div>
-<div id="tradeStats">🟢 Transaksi Beli: ...<br>🔴 Transaksi Jual: ...</div></div>
+<div id="tradeStats">🟢 Transaksi Beli: ...<br>🔴 Transaksi Jual: ...</div>
+</div>
 
 <div class="card">
 <div class="tab">
-<button id="tabBuy" class="btnDark aktif" onclick="setMode('buy')">🟢 BELI</button>
-<button id="tabSell" class="btnDark" onclick="setMode('sell')">🔴 JUAL</button></div>
+<button id="tabBuy" class="aktif" onclick="setMode('buy')">🟢 BELI</button>
+<button id="tabSell" onclick="setMode('sell')">🔴 JUAL</button>
+</div>
 <input id="amount" type="number" inputmode="decimal" placeholder="Jumlah USDT" oninput="calculate()">
 <div id="estimate">Masukkan jumlah USDT</div>
-<input id="walletAddr" class="addrInput" type="text" placeholder="Alamat wallet Polygon kamu (0x...)">
-<p class="small" id="modeNote">Kirim USDT ke alamat di bawah, lalu konfirmasi di Telegram. BOT4X dikirim manual ke wallet Polygon kamu.</p>
+<p class="small" id="modeInfo">Beli: kirim USDT ke alamat di bawah, BOT4X dikirim manual ke wallet Polygon kamu setelah konfirmasi.</p>
 </div>
 
-<div class="card"><h3>💵 Alamat USDT</h3>
-<div class="rewardBox"><h3>🟡 USDT BEP20</h3>
+<div class="card">
+<h3>🟡 USDT BEP20</h3>
 <p class="small">BNB Smart Chain saja</p>
+<div class="qrFrame qrBep"><img src="bep20.png" alt="QR USDT BEP20"></div>
 <div class="addr">0xb1eEd66bfd05600EE803675667aCD4C2F52eC602</div>
-<button class="btn copyBtn" onclick="salin('0xb1eEd66bfd05600EE803675667aCD4C2F52eC602')">📋 Copy Alamat BEP20</button></div>
-<div class="rewardBox"><h3>🔴 USDT TRC20</h3>
+<button class="btn" onclick="salin('0xb1eEd66bfd05600EE803675667aCD4C2F52eC602')">📋 Copy Alamat BEP20</button>
+</div>
+
+<div class="card">
+<h3>🔴 USDT TRC20</h3>
 <p class="small">Jaringan Tron saja</p>
+<div class="qrFrame qrTrc"><img src="trc20.png" alt="QR USDT TRC20"></div>
 <div class="addr">TKju9XDs4PZAS3FaqjKBMNfkgkxR5Pxfyu</div>
-<button class="btn copyBtn" onclick="salin('TKju9XDs4PZAS3FaqjKBMNfkgkxR5Pxfyu')">📋 Copy Alamat TRC20</button></div>
-<a class="btnDark tgBtn" target="_blank" rel="noopener noreferrer" href="https://t.me/+wVGSLJ7LCJFmN2Y1">✈️ Konfirmasi di Telegram BOT4X</a>
-<p class="small">⚠️ Periksa jaringan baik-baik sebelum kirim. USDT yang terkirim di jaringan salah tidak bisa kembali. Jual: 10,000 BOT4X = 0.77 POL, dihitung ke USDT pakai harga POL live.</p>
+<button class="btn" onclick="salin('TKju9XDs4PZAS3FaqjKBMNfkgkxR5Pxfyu')">📋 Copy Alamat TRC20</button>
 </div>
 
-<p class="small" style="color:#c7daf2">Token BOT4X Polygon:<br>0xaF9E708379327fEaA065F62453913e14413b185F<br><br>© 2026 BOT4X. Bukan nasihat keuangan. DYOR.</p>
+<a class="btnDark" target="_blank" rel="noopener noreferrer" href="https://t.me/+wVGSLJ7LCJFmN2Y1">✈️ Konfirmasi di Telegram BOT4X</a>
+
+<div class="card">
+<p class="small"><b>Cara Beli:</b><br>
+1. Hitung jumlah USDT di kalkulator atas<br>
+2. Kirim USDT BEP20 atau TRC20 ke alamat di atas<br>
+3. Konfirmasi di Telegram: bukti kirim + alamat wallet Polygon kamu<br>
+4. BOT4X dikirim manual ke wallet Polygon kamu</p>
+<p class="small"><b>Cara Jual:</b><br>
+1. Hitung jumlah BOT4X di kalkulator atas<br>
+2. Konfirmasi dulu di Telegram sebelum kirim BOT4X<br>
+3. USDT dikirim manual setelah BOT4X diterima</p>
+<p class="small warn">⚠️ Periksa jaringan baik-baik sebelum kirim. USDT salah jaringan tidak bisa kembali.</p>
+<p class="small">Harga jual: 10,000 BOT4X = 0.77 POL, dihitung ke USDT mengikuti harga POL live.<br>
+BOT4X tidak menjamin keuntungan. Harga bisa naik dan turun.</p>
 </div>
 
+</div>
 <script>
-const TOKEN="0xaF9E708379327fEaA065F62453913e14413b185F",SALE="0xBB2328D5CbA78Bee6217D3e86F8BB55525235240";
+const TOKEN="0xaF9E708379327fEaA065F62453913e14413b185F";
+const SALE="0xBB2328D5CbA78Bee6217D3e86F8BB55525235240";
 const RPCS=["https://polygon.drpc.org","https://polygon.llamarpc.com","https://polygon-bor-rpc.publicnode.com","https://1rpc.io/matic"];
-let mode='buy',polPrice=0,buyCount=null,sellCount=null;
-const $=i=>document.getElementById(i),fmt=n=>Number(n).toLocaleString("en-US");
-async function salin(x){try{await navigator.clipboard.writeText(x);alert("Copied")}catch(e){prompt("Copy manual:",x)}}
-function setMode(m){mode=m;$("tabBuy").classList.toggle("aktif",m==="buy");$("tabSell").classList.toggle("aktif",m==="sell");
+let mode='buy',polUsd=0;
+const $=i=>document.getElementById(i);
+const fmt=n=>Number(n).toLocaleString("en-US",{maximumFractionDigits:2});
+async function salin(x){try{await navigator.clipboard.writeText(x);alert("Alamat tersalin")}catch(e){prompt("Copy manual:",x)}}
+function setMode(m){mode=m;
+$("tabBuy").classList.toggle("aktif",m==="buy");
+$("tabSell").classList.toggle("aktif",m==="sell");
 $("amount").placeholder=m==="buy"?"Jumlah USDT":"Jumlah BOT4X";
-$("modeNote").textContent=m==="buy"?"Kirim USDT ke alamat di bawah, lalu konfirmasi di Telegram. BOT4X dikirim manual ke wallet Polygon kamu.":"Kirim BOT4X ke alamat kontrak jual, lalu konfirmasi di Telegram. USDT dikirim manual ke alamat USDT kamu, tulis alamat USDT-nya di Telegram.";
+$("modeInfo").textContent=m==="buy"
+?"Beli: kirim USDT ke alamat di bawah, BOT4X dikirim manual ke wallet Polygon kamu setelah konfirmasi."
+:"Jual: konfirmasi dulu di Telegram sebelum kirim BOT4X, USDT dikirim manual setelah BOT4X diterima.";
 calculate()}
 function calculate(){const j=parseFloat($("amount").value)||0;
-if(!polPrice){$("estimate").textContent="Harga POL sedang dimuat...";return}
-const botPrice=polPrice/10000;
+if(!polUsd){$("estimate").textContent="Harga POL sedang loading...";return}
 if(!j){$("estimate").textContent=mode==="buy"?"Masukkan jumlah USDT":"Masukkan jumlah BOT4X";return}
-$("estimate").innerHTML=mode==="buy"
-?"Kamu terima kira-kira<br><b>"+fmt(Math.floor(j/botPrice))+" BOT4X</b>"
-:"Kamu terima kira-kira<br><b>"+(j*botPrice*0.77).toFixed(2)+" USDT</b><br><small>setelah potongan jual 23%</small>"}
+if(mode==="buy"){const bot=j/polUsd*10000;
+$("estimate").innerHTML="Kamu dapat kira-kira<br><b>"+fmt(bot)+" BOT4X</b>"}
+else{const usdt=j/10000*0.77*polUsd;
+$("estimate").innerHTML="Kamu dapat kira-kira<br><b>"+usdt.toFixed(2)+" USDT</b><br><small>setelah potongan jual 23%</small>"}}
 function ethCall(to,data){return Promise.any(RPCS.map(u=>fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:"eth_call",params:[{to,data},"latest"]})}).then(r=>r.json()).then(j=>{if(!j.result||j.result=="0x")throw 0;return BigInt(j.result)})))}
-async function loadStats(){try{let url="https://polygon.blockscout.com/api/v2/addresses/"+SALE+"/token-transfers?type=ERC-20",b=0,s=0;
+async function loadStock(){try{
+const pad=SALE.slice(2).toLowerCase().padStart(64,"0");
+const v=await ethCall(TOKEN,"0x70a08231"+pad);
+$("stock").textContent=fmt(Number(v)/1e18)+" BOT4X"}catch(e){}}
+async function loadStats(){try{
+let url="https://polygon.blockscout.com/api/v2/addresses/"+SALE+"/token-transfers?type=ERC-20",b=0,s=0;
 for(let page=0;page<20&&url;page++){const r=await fetch(url);if(!r.ok)throw 0;const j=await r.json();
 (j.items||[]).forEach(t=>{const sym=t.token&&t.token.symbol;if(sym&&sym!=="BOT4X")return;
-const from=t.from&&t.from.hash&&t.from.hash.toLowerCase(),to=t.to&&t.to.hash&&t.to.hash.toLowerCase(),me=SALE.toLowerCase();
+const from=t.from&&t.from.hash&&t.from.hash.toLowerCase();
+const to=t.to&&t.to.hash&&t.to.hash.toLowerCase();
+const me=SALE.toLowerCase();
 if(from===me)b++;else if(to===me)s++});
-const n=j.next_page_params;url=n?("https://polygon.blockscout.com/api/v2/addresses/"+SALE+"/token-transfers?type=ERC-20&"+new URLSearchParams(n)):""}
-buyCount=b;sellCount=s;
+const n=j.next_page_params;
+url=n?("https://polygon.blockscout.com/api/v2/addresses/"+SALE+"/token-transfers?type=ERC-20&"+new URLSearchParams(n)):""}
 $("tradeStats").innerHTML="🟢 Transaksi Beli: <b>"+fmt(b)+"</b><br>🔴 Transaksi Jual: <b>"+fmt(s)+"</b>"}catch(e){}}
-async function load(){loadStats();
-try{const pad=SALE.slice(2).toLowerCase().padStart(64,"0");
-const v=await ethCall(TOKEN,"0x70a08231"+pad);
-$("stock").textContent=fmt(Number(v)/1e18)+" BOT4X"}catch(e){}
-try{const[a,b]=await Promise.all([fetch("https://api.binance.com/api/v3/ticker/24hr?symbol=POLUSDT"),fetch("https://api.binance.com/api/v3/ticker/price?symbol=USDTIDR")]);
-const d=await a.json();polPrice=+d.lastPrice;const kurs=+(await b.json()).price,pc=+d.priceChangePercent;
-$("polLive").innerHTML="POL live: <b>$"+polPrice.toFixed(4)+"</b> ("+(pc>=0?"▲ +":"▼ ")+pc.toFixed(2)+"% 24h)<br>1 BOT4X ≈ $"+(polPrice/10000).toFixed(6)+" ≈ IDR "+(polPrice*kurs/10000).toLocaleString("en-US",{maximumFractionDigits:6})}catch(e){}
-calculate()}
+async function loadPrice(){try{
+const[a,b]=await Promise.all([
+fetch("https://api.binance.com/api/v3/ticker/24hr?symbol=POLUSDT"),
+fetch("https://api.binance.com/api/v3/ticker/price?symbol=USDTIDR")]);
+const d=await a.json();polUsd=+d.lastPrice;
+const kurs=+(await b.json()).price,pc=+d.priceChangePercent;
+$("polLive").innerHTML="POL live: <b>$"+polUsd.toFixed(4)+"</b> ("+(pc>=0?"▲ +":"▼ ")+pc.toFixed(2)+"% 24 jam)<br>1 BOT4X ≈ IDR "+(polUsd*kurs/10000).toLocaleString("en-US",{maximumFractionDigits:6});
+$("usdtRate").innerHTML="1 USDT ≈ <b>"+fmt(10000/polUsd)+" BOT4X</b>";
+calculate()}catch(e){}}
+function load(){loadStock();loadStats();loadPrice()}
 load();setInterval(load,30000);
 </script>
 </body></html>
